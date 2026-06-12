@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riyaaz — Hindustani Music & Tabla Guru</title>
+<style>
+:root{
+  --bg:#0e0b14; --panel:#181226; --panel2:#1f1733; --ink:#f2ecff; --muted:#9a8fc0;
+  --gold:#e8b84b; --rose:#e85d8a; --teal:#4bd0c0; --violet:#8d6cf0;
+  --simple:#4bd08a; --medium:#e8b84b; --expert:#e85d6a;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+header{padding:22px 20px 10px;text-align:center;background:linear-gradient(180deg,#1c1330,transparent)}
+header h1{font-size:1.7rem;letter-spacing:.5px}
+header h1 .om{color:var(--gold)}
+header p{color:var(--muted);font-size:.85rem;margin-top:4px}
+.statbar{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.statbar b{color:var(--gold)}
+.topbar{display:flex;justify-content:center;gap:8px;margin:14px auto 0;flex-wrap:wrap}
+.tab-btn{background:var(--panel);border:1px solid #2e2350;color:var(--ink);padding:9px 18px;border-radius:30px;font-size:.95rem;cursor:pointer;transition:.2s}
+.tab-btn.active{background:linear-gradient(135deg,var(--violet),var(--rose));border-color:transparent;font-weight:600}
+.drone-btn,.timbre-btn{background:var(--panel);border:1px solid #2e2350;color:var(--gold);padding:9px 14px;border-radius:30px;cursor:pointer;font-size:.85rem}
+.drone-btn.on{background:var(--gold);color:#201500;font-weight:700}
+.timbre-btn{color:var(--teal)}
+.levels{display:flex;justify-content:center;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.lvl{border:1px solid #332757;background:transparent;color:var(--muted);padding:6px 16px;border-radius:20px;cursor:pointer;font-size:.85rem}
+.lvl.active{color:#0d0a12;font-weight:700}
+.lvl.all.active{background:var(--violet)}
+.lvl.simple.active{background:var(--simple)}
+.lvl.medium.active{background:var(--medium)}
+.lvl.expert.active{background:var(--expert)}
+main{max-width:1100px;margin:0 auto;padding:10px 16px 60px}
+.banner{display:none;background:linear-gradient(135deg,#241a3e,#1a1230);border:1px solid var(--violet);border-radius:var(--radius);padding:14px 18px;margin-top:14px;cursor:pointer;transition:.2s}
+.banner:hover{border-color:var(--gold)}
+.banner .bt{color:var(--gold);font-weight:600}
+.banner .bs{color:var(--muted);font-size:.82rem;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid #2a2046;border-radius:var(--radius);padding:16px;cursor:pointer;transition:.18s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--violet)}
+.card h3{font-size:1.05rem;margin-bottom:2px}
+.card .hindi{color:var(--gold);font-size:.95rem}
+.card .meta{color:var(--muted);font-size:.78rem;margin-top:8px;line-height:1.5}
+.card .tick{position:absolute;bottom:10px;right:12px;color:var(--simple);font-size:.85rem}
+.card .lessonno{color:var(--teal);font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase}
+.badge{display:inline-block;font-size:.68rem;padding:2px 10px;border-radius:10px;color:#0d0a12;font-weight:700;float:right}
+.badge.simple{background:var(--simple)}.badge.medium{background:var(--medium)}.badge.expert{background:var(--expert)}
+.badge.vocal{background:var(--teal)}.badge.tabla{background:var(--rose);color:#fff}
+/* detail */
+.detail{display:none;background:var(--panel);border:1px solid #2a2046;border-radius:var(--radius);padding:22px;margin-top:14px;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.back{background:none;border:none;color:var(--teal);cursor:pointer;font-size:.9rem;margin-bottom:10px}
+.detail h2{font-size:1.5rem}
+.detail h2 .hindi{color:var(--gold);font-weight:400;font-size:1.1rem;margin-left:8px}
+.infobar{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px;color:var(--muted);font-size:.82rem}
+.infobar b{color:var(--ink)}
+.section{background:var(--panel2);border-radius:12px;padding:14px 16px;margin-top:14px}
+.section h4{color:var(--teal);font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section.guru{border-left:3px solid var(--gold)}
+.section.guru h4{color:var(--gold)}
+.gnote{font-size:.88rem;line-height:1.7;color:var(--ink);margin-bottom:8px}
+.gnote b{color:var(--gold)}
+.swaras{display:flex;flex-wrap:wrap;gap:6px}
+.sw{background:#2a2046;border:1px solid #3a2f60;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:.95rem;min-width:38px;text-align:center;transition:.12s;user-select:none}
+.sw:hover{background:var(--violet)}
+.sw.lit{background:var(--gold);color:#201500;font-weight:700;transform:scale(1.12)}
+.sw .oct{font-size:.6rem;color:var(--muted);display:block;line-height:.7}
+.playbtn{background:linear-gradient(135deg,var(--teal),#2d9d8f);border:none;color:#06201c;font-weight:700;padding:6px 16px;border-radius:18px;cursor:pointer;font-size:.78rem}
+.playbtn.alt{background:linear-gradient(135deg,var(--rose),#b03060);color:#fff}
+.playbtn:disabled{opacity:.5}
+.lyrics{line-height:1.9;font-size:1rem}
+.lyrics .label{color:var(--rose);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;display:block;margin-top:8px}
+.notation{color:var(--gold);font-family:Consolas,monospace;font-size:.85rem}
+.desc{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:6px}
+.prose{color:var(--ink);font-size:.92rem;line-height:1.75}
+.prose b{color:var(--gold)}
+.prose p{margin-bottom:10px}
+.rtable{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.rtable td,.rtable th{border:1px solid #2e2350;padding:8px 10px;text-align:left;vertical-align:top}
+.rtable th{color:var(--teal);font-weight:600}
+.rtable td:first-child{color:var(--gold);white-space:nowrap}
+/* video */
+.vidwrap{aspect-ratio:16/9;max-width:680px;background:#120d1e;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.ytframe{width:100%;height:100%;border:0}
+.vidload{background:linear-gradient(135deg,#c4302b,#8d1f1b);border:none;color:#fff;font-weight:700;padding:14px 26px;border-radius:26px;cursor:pointer;font-size:.95rem}
+.ytlink{display:inline-block;color:var(--teal);font-size:.8rem;margin-top:8px;text-decoration:none}
+.ytlink:hover{text-decoration:underline}
+/* tabla */
+.theka-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.matra{background:#2a2046;border:1px solid #3a2f60;border-radius:10px;min-width:58px;padding:8px 6px;text-align:center;transition:.12s;cursor:pointer}
+.matra .num{font-size:.62rem;color:var(--muted)}
+.matra .bol{font-size:.95rem;font-weight:600;margin:2px 0}
+.matra .clap{font-size:.65rem;color:var(--gold)}
+.matra.sam{border-color:var(--gold);background:#33270e}
+.matra.khali .clap{color:var(--rose)}
+.matra.lit{background:var(--teal);color:#06201c;transform:scale(1.1)}
+.matra.lit .num,.matra.lit .clap{color:#06201c}
+.tempo-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.tempo-row input[type=range]{accent-color:var(--violet);width:180px}
+.tempo-row span{color:var(--muted);font-size:.82rem}
+/* gyan */
+.glsearch{width:100%;background:#241a3e;border:1px solid #3a2f60;border-radius:10px;color:var(--ink);padding:10px 14px;font-size:.92rem;margin-bottom:10px}
+.glterm{padding:9px 0;border-bottom:1px solid #2a2046;font-size:.9rem;line-height:1.55}
+.glterm b{color:var(--gold)}
+.glterm .gd{color:var(--muted)}
+/* quiz */
+.quiz-q{font-size:1rem;margin:8px 0}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{background:#2a2046;border:1px solid #3a2f60;color:var(--ink);padding:8px 16px;border-radius:10px;cursor:pointer}
+.quiz-opt.right{background:var(--simple);color:#06201c;font-weight:700;animation:pop .3s}
+.quiz-opt.wrong{background:var(--expert)}
+@keyframes pop{50%{transform:scale(1.15)}}
+.score{color:var(--gold);font-size:.85rem}
+.nextbtn{background:linear-gradient(135deg,var(--violet),var(--rose));border:none;color:#fff;font-weight:700;padding:10px 22px;border-radius:22px;cursor:pointer;font-size:.9rem;margin-top:16px;margin-right:8px}
+footer{text-align:center;color:#574a80;font-size:.75rem;padding:20px}
+@media(max-width:600px){.matra{min-width:46px}.detail{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="om">ॐ</span> Riyaaz <span style="color:var(--muted);font-weight:300">· रियाज़</span></h1>
+  <p>Your always-there guru for Hindustani sangeet — raagas, tabla, legends &amp; instruments in one place</p>
+  <div class="statbar" id="statbar"></div>
+  <div class="topbar">
+    <button class="tab-btn active" id="tabBasics" onclick="switchTab('basics')">🌅 Basics</button>
+    <button class="tab-btn" id="tabRaaga" onclick="switchTab('raaga')">🎵 Raaga</button>
+    <button class="tab-btn" id="tabTabla" onclick="switchTab('tabla')">🥁 Tabla</button>
+    <button class="tab-btn" id="tabGyan" onclick="switchTab('gyan')">📚 Gyan</button>
+    <button class="tab-btn" id="tabLegends" onclick="switchTab('legends')">🌟 Legends</button>
+    <button class="tab-btn" id="tabInstruments" onclick="switchTab('instruments')">🎻 Instruments</button>
+    <button class="timbre-btn" id="timbreBtn" onclick="cycleTimbre()">🪗 Harmonium</button>
+    <button class="drone-btn" id="droneBtn" onclick="toggleDrone()">🪕 Tanpura: Off</button>
+  </div>
+  <div class="levels" id="levelBar">
+    <button class="lvl all active" data-l="all" onclick="setLevel('all')">All</button>
+    <button class="lvl simple" data-l="simple" onclick="setLevel('simple')">🌱 Simple</button>
+    <button class="lvl medium" data-l="medium" onclick="setLevel('medium')">🌿 Medium</button>
+    <button class="lvl expert" data-l="expert" onclick="setLevel('expert')">🌳 Expert</button>
+  </div>
+</header>
+<main>
+  <div id="banner" class="banner"></div>
+  <div id="grid" class="grid"></div>
+  <div id="detail" class="detail"></div>
+</main>
+<footer>Riyaaz · sampled instruments (FluidR3 soundfont, offline-safe synth fallback) · reference videos verified via YouTube oEmbed · S = Sa (C) · lowercase = komal · M = teevra Ma · ' = taar · , = mandra</footer>
+
+<script>
+/* helpers needed by data.js render() functions — declared before data loads is fine,
+   but data.js only *calls* them at render time anyway. */
+function tokens(str){return str.trim().split(/\s+/);}
+function esc(s){return s.replace(/'/g,"\\'");}
+</script>
+<script src="data.js"></script>
+<script>
+/* ============ AUDIO ENGINE ============ */
+let AC=null;
+function ctx(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+const SA=261.63;
+const STEPS={S:0,r:1,R:2,g:3,G:4,m:5,M:6,P:7,d:8,D:9,n:10,N:11};
+function noteFreq(tok){
+  let oct=0,t=tok;
+  while(t.startsWith(',')){oct--;t=t.slice(1);}
+  while(t.endsWith("'")){oct++;t=t.slice(0,-1);}
+  if(!(t in STEPS))return null;
+  return SA*Math.pow(2,oct+STEPS[t]/12);
+}
+
+/* --- generic soundfont sampler (FluidR3 via jsDelivr) --- */
+const SF_BASE='https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@master/FluidR3_GM/';
+const NOTE_FILE=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const sfCache={};let sfFailed={};
+function midiOf(f){return Math.round(69+12*Math.log2(f/440));}
+function freqOfMidi(m){return 440*Math.pow(2,(m-69)/12);}
+async function sfLoad(inst,midi){
+  sfCache[inst]=sfCache[inst]||{};
+  if(sfCache[inst][midi]||sfFailed[inst])return;
+  sfCache[inst][midi]='loading';
+  try{
+    const name=NOTE_FILE[midi%12]+(Math.floor(midi/12)-1);
+    const res=await fetch(SF_BASE+inst+'-mp3/'+name+'.mp3');
+    if(!res.ok)throw 0;
+    sfCache[inst][midi]=await ctx().decodeAudioData(await res.arrayBuffer());
+  }catch(e){delete sfCache[inst][midi];sfFailed[inst]=true;}
+}
+function sfPlay(inst,freq,t,dur,gain,attack=0.04,release=0.25){
+  const midi=midiOf(freq),buf=(sfCache[inst]||{})[midi];
+  if(!buf||buf==='loading'){sfLoad(inst,midi);return false;}
+  const ac=ctx(),src=ac.createBufferSource(),g=ac.createGain();
+  src.buffer=buf;src.playbackRate.value=freq/freqOfMidi(midi);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(gain,t+attack);
+  g.gain.setValueAtTime(gain,t+Math.max(dur-attack,attack));
+  g.gain.linearRampToValueAtTime(0,t+dur+release);
+  src.connect(g);g.connect(ac.destination);
+  src.start(t);src.stop(t+dur+release+0.05);
+  return true;
+}
+function preloadSamples(){for(let m=43;m<=88;m++)sfLoad('reed_organ',m);}
+
+/* --- melodic timbres --- */
+let timbre='harmonium';
+const TIMBRES=[['harmonium','🪗 Harmonium'],['voice','🎤 Voice (aa)'],['pure','🔔 Pure tone']];
+function cycleTimbre(){
+  const i=TIMBRES.findIndex(t=>t[0]===timbre);
+  timbre=TIMBRES[(i+1)%TIMBRES.length][0];
+  document.getElementById('timbreBtn').textContent=TIMBRES[(i+1)%TIMBRES.length][1];
+  playSwaraSound(noteFreq('S'),null,0.7);
+}
+function playSwaraSound(freq,when,dur=0.5,gain=0.2){
+  const ac=ctx(),t=when||ac.currentTime;
+  if(timbre==='harmonium'){
+    if(sfPlay('reed_organ',freq,t,dur,gain*2.4,0.05,0.22))return;
+    harmoniumSynth(freq,t,dur,gain);return;
+  }
+  if(timbre==='voice'){voiceSynth(freq,t,dur,gain);return;}
+  pureSynth(freq,t,dur,gain);
+}
+function harmoniumSynth(freq,t,dur,gain){
+  const ac=ctx(),master=ac.createGain();master.connect(ac.destination);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(freq*9,4200);lp.Q.value=0.4;lp.connect(master);
+  [[1,.55],[2,.5],[3,.42],[4,.3],[5,.18],[6,.1],[8,.05]].forEach(([h,v])=>{
+    [-3.5,3.5].forEach(c=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.type='sine';o.frequency.value=freq*h;o.detune.value=c*h*0.6;
+      g.gain.value=v*0.5;o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+0.3);
+    });
+  });
+  master.gain.setValueAtTime(0,t);
+  master.gain.linearRampToValueAtTime(gain*0.85,t+0.06);
+  master.gain.setValueAtTime(gain*0.85,t+Math.max(dur-0.05,0.05));
+  master.gain.linearRampToValueAtTime(0,t+dur+0.2);
+}
+function voiceSynth(freq,t,dur,gain){
+  const ac=ctx(),master=ac.createGain();master.connect(ac.destination);
+  const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=freq;
+  const lfo=ac.createOscillator(),lfoG=ac.createGain();
+  lfo.frequency.value=5.5;lfoG.gain.value=5;
+  lfo.connect(lfoG);lfoG.connect(o.detune);lfo.start(t);lfo.stop(t+dur+0.3);
+  [[680,1.0,9],[1100,0.45,10],[2650,0.22,11]].forEach(([f,v,q])=>{
+    const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
+    const g=ac.createGain();g.gain.value=v;o.connect(bp);bp.connect(g);g.connect(master);
+  });
+  o.start(t);o.stop(t+dur+0.3);
+  master.gain.setValueAtTime(0,t);
+  master.gain.linearRampToValueAtTime(gain*2.2,t+0.09);
+  master.gain.setValueAtTime(gain*2.2,t+Math.max(dur-0.08,0.08));
+  master.gain.exponentialRampToValueAtTime(0.001,t+dur+0.25);
+}
+function pureSynth(freq,t,dur,gain){
+  const ac=ctx(),master=ac.createGain();master.connect(ac.destination);
+  const o=ac.createOscillator(),o2=ac.createOscillator();
+  o.type='sine';o.frequency.value=freq;o2.type='triangle';o2.frequency.value=freq*2;
+  const g2=ac.createGain();g2.gain.value=0.06;
+  o.connect(master);o2.connect(g2);g2.connect(master);
+  o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05);
+  master.gain.setValueAtTime(0,t);
+  master.gain.linearRampToValueAtTime(gain,t+0.03);
+  master.gain.setValueAtTime(gain,t+dur*0.6);
+  master.gain.exponentialRampToValueAtTime(0.001,t+dur);
+}
+
+/* --- TABLA v4: physically-informed strikes through a shared "drum body" bus
+   (compressor + gentle lowpass glue the strokes; every partial starts a touch
+   sharp and settles — the tension behaviour of a real head). --- */
+let _tablaBus=null;
+function tablaBus(){
+  if(_tablaBus)return _tablaBus;
+  const ac=ctx();
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;lp.Q.value=0.5;
+  const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=55;
+  const comp=ac.createDynamicsCompressor();
+  comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=0.002;comp.release.value=0.12;
+  const out=ac.createGain();out.gain.value=1.15;
+  lp.connect(hp);hp.connect(comp);comp.connect(out);out.connect(ac.destination);
+  _tablaBus=lp;return lp;
+}
+function ringPartial(t,f,vol,decay,bend=0.012){
+  const ac=ctx(),o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';
+  o.frequency.setValueAtTime(f*(1+bend),t);
+  o.frequency.exponentialRampToValueAtTime(f,t+0.05);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.0025);
+  g.gain.exponentialRampToValueAtTime(0.0006,t+decay);
+  o.connect(g);g.connect(tablaBus());o.start(t);o.stop(t+decay+0.06);
+}
+function slapNoise(t,dur,vol,fc,q,type='bandpass'){
+  const ac=ctx(),len=Math.max(1,Math.floor(ac.sampleRate*dur));
+  const buf=ac.createBuffer(1,len,ac.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+  const src=ac.createBufferSource();src.buffer=buf;
+  const f=ac.createBiquadFilter();f.type=type;f.frequency.value=fc;f.Q.value=q;
+  const g=ac.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(tablaBus());src.start(t);
+}
+function hv(){return 0.88+Math.random()*0.24;}
+const DAYAN=441; // dayan ring (≈ tabla tuned near A)
+function strokeNa(t,vol=1){const v=vol*hv();
+  slapNoise(t,0.004,0.32*v,4200,0.8,'highpass');
+  slapNoise(t,0.012,0.18*v,1700,1.6);
+  ringPartial(t,DAYAN*1.0,0.10*v,0.30,0.018);   // fundamental hinted
+  ringPartial(t,DAYAN*2.0,0.30*v,0.26,0.018);   // strong 2nd — the "na" ping
+  ringPartial(t,DAYAN*3.01,0.14*v,0.15,0.018);
+  ringPartial(t,DAYAN*4.02,0.05*v,0.08,0.018);}
+function strokeTin(t,vol=1){const v=vol*hv();
+  slapNoise(t,0.003,0.14*v,3300,1,'highpass');
+  ringPartial(t,DAYAN*1.0,0.24*v,0.7,0.007);
+  ringPartial(t,DAYAN*2.0,0.10*v,0.4,0.007);
+  ringPartial(t,DAYAN*3.0,0.03*v,0.2,0.007);}
+function strokeTun(t,vol=1){const v=vol*hv();
+  slapNoise(t,0.003,0.12*v,2600,1,'highpass');
+  ringPartial(t,DAYAN*1.0,0.34*v,1.3,0.02);
+  ringPartial(t,DAYAN*2.0,0.16*v,0.7,0.02);
+  ringPartial(t,DAYAN*3.0,0.07*v,0.35,0.02);
+  ringPartial(t,DAYAN*4.0,0.03*v,0.18,0.02);}
+function strokeTe(t,vol=1){const v=vol*hv(); // closed syahi slap
+  slapNoise(t,0.018,0.4*v,900,1.2);
+  ringPartial(t,DAYAN*1.0,0.08*v,0.05,0.01);}
+function strokeGe(t,vol=1){const v=vol*hv();const ac=ctx();
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';
+  o.frequency.setValueAtTime(150,t);
+  o.frequency.exponentialRampToValueAtTime(80,t+0.16);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.55*v,t+0.005);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.38);
+  o.connect(g);g.connect(tablaBus());o.start(t);o.stop(t+0.44);
+  const o2=ac.createOscillator(),g2=ac.createGain();
+  o2.type='triangle';o2.frequency.setValueAtTime(300,t);
+  o2.frequency.exponentialRampToValueAtTime(160,t+0.12);
+  g2.gain.setValueAtTime(0.07*v,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+  o2.connect(g2);g2.connect(tablaBus());o2.start(t);o2.stop(t+0.2);
+  slapNoise(t,0.01,0.16*v,200,0.7,'lowpass');}
+function strokeKe(t,vol=1){const v=vol*hv();
+  slapNoise(t,0.02,0.3*v,750,1.4);
+  slapNoise(t,0.005,0.18*v,2400,1,'highpass');}
+function strokePakhLow(t,vol=1){const v=vol*hv();const ac=ctx(); // pakhawaj bass
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(110,t);
+  o.frequency.exponentialRampToValueAtTime(62,t+0.3);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.6*v,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.8);
+  o.connect(g);g.connect(tablaBus());o.start(t);o.stop(t+0.85);
+  slapNoise(t,0.015,0.2*v,160,0.7,'lowpass');}
+const BOLMAP={
+  'dha':[strokeNa,strokeGe],'dhin':[strokeTin,strokeGe],'dhi':[strokeTin,strokeGe],
+  'na':[strokeNa],'ta':[strokeNa],'tin':[strokeTin],'tun':[strokeTun],'tu':[strokeTun],
+  'ge':[strokeGe],'ga':[strokeGe],'ghe':[strokeGe],'din':[strokeTun,strokeGe],
+  'ke':[strokeKe],'ka':[strokeKe],'kat':[strokeKe],'ki':[strokeKe],
+  'ti':[strokeTe],'te':[strokeTe],'ra':[strokeNa],
+  'dhet':[strokeTe,strokeGe],'gadi':[strokePakhLow,strokeKe],'gana':[strokePakhLow,strokeNa],
+  '-':[]
+};
+function playBol(bol,t,beatDur){
+  const b=bol.toLowerCase();
+  if(b==='tirakita'){
+    const sub=Math.min(beatDur||0.4,0.4)/4;
+    [strokeTe,strokeNa,strokeKe,strokeNa].forEach((fn,i)=>fn(t+i*sub,0.7));
+    return;
+  }
+  if(b==='dhage'){
+    const sub=Math.min(beatDur||0.4,0.4)/2;
+    strokeNa(t);strokeGe(t);strokeGe(t+sub,0.8);return;
+  }
+  if(b==='tita'||b==='tite'){
+    const sub=Math.min(beatDur||0.4,0.4)/2;
+    strokeTe(t);strokeNa(t+sub,0.85);return;
+  }
+  if(b==='kita'){
+    const sub=Math.min(beatDur||0.4,0.4)/2;
+    strokeKe(t);strokeTe(t+sub,0.85);return;
+  }
+  if(b==='kata'){
+    const sub=Math.min(beatDur||0.4,0.4)/2;
+    strokeKe(t);strokeNa(t+sub,0.85);return;
+  }
+  (BOLMAP[b]||[strokeNa]).forEach(fn=>fn(t));
+}
+
+/* --- sequence player --- */
+let seqTimer=null,seqActive=false;
+function stopSeq(){seqActive=false;if(seqTimer){clearTimeout(seqTimer);seqTimer=null;}
+  document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));
+  document.querySelectorAll('.playbtn[data-playing]').forEach(b=>{b.textContent=b.dataset.label;delete b.dataset.playing;});}
+function runSeq(items,interval,onStep,loop,btn){
+  stopSeq();seqActive=true;
+  if(btn){btn.dataset.label=btn.textContent;btn.textContent='⏹ Stop';btn.dataset.playing='1';}
+  let i=0;
+  const step=()=>{
+    if(!seqActive)return;
+    if(i>=items.length){if(loop){i=0;}else{stopSeq();return;}}
+    onStep(items[i],i);
+    i++;seqTimer=setTimeout(step,interval);
+  };
+  step();
+}
+
+/* --- tanpura --- */
+let droneOn=false,droneTimer=null;
+function toggleDrone(){
+  droneOn=!droneOn;
+  const b=document.getElementById('droneBtn');
+  b.classList.toggle('on',droneOn);
+  b.textContent=droneOn?'🪕 Tanpura: On':'🪕 Tanpura: Off';
+  if(droneOn){ctx();dronePluck();}
+  else if(droneTimer){clearTimeout(droneTimer);droneTimer=null;}
+}
+function dronePluck(){
+  if(!droneOn)return;
+  const ac=ctx(),t=ac.currentTime;
+  [SA/2*1.5,SA,SA,SA/2].forEach((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+    o.type='sawtooth';o.frequency.value=f;
+    fl.type='lowpass';fl.frequency.value=1900;fl.Q.value=3;
+    g.gain.setValueAtTime(0,t+i*0.9);
+    g.gain.linearRampToValueAtTime(0.05,t+i*0.9+0.04);
+    g.gain.exponentialRampToValueAtTime(0.001,t+i*0.9+2.6);
+    o.connect(fl);fl.connect(g);g.connect(ac.destination);
+    o.start(t+i*0.9);o.stop(t+i*0.9+2.7);
+  });
+  droneTimer=setTimeout(dronePluck,3600);
+}
+
+/* ============ PROGRESS ============ */
+const PKEY='riyaaz-progress';
+let prog;
+try{prog=JSON.parse(localStorage.getItem(PKEY))||{};}catch(e){prog={};}
+prog.visited=prog.visited||{};prog.quiz=prog.quiz||{score:0,total:0};prog.streak=prog.streak||{last:'',count:0};
+(function streak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(prog.streak.last!==today){
+    const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    prog.streak.count=(prog.streak.last===y)?prog.streak.count+1:1;
+    prog.streak.last=today;saveProg();
+  }
+})();
+function saveProg(){try{localStorage.setItem(PKEY,JSON.stringify(prog));}catch(e){}}
+function markVisited(id){if(!prog.visited[id]){prog.visited[id]=true;saveProg();renderStats();}}
+function renderStats(){
+  const all=[...RAAGAS,...TAALS,...GYAN,...BASICS,...LEGENDS,...INSTRUMENTS].map(x=>x.id);
+  const seen=all.filter(id=>prog.visited[id]).length;
+  document.getElementById('statbar').innerHTML=
+    `<span>🔥 <b>${prog.streak.count}</b>-day streak</span>
+     <span>📈 <b>${seen}/${all.length}</b> topics explored</span>
+     <span>🎯 quiz <b>${prog.quiz.score}/${prog.quiz.total}</b></span>`;
+}
+
+/* ============ UI ============ */
+let tab='basics',level='all';
+function switchTab(t){tab=t;stopSeq();
+  ['basics','raaga','tabla','gyan','legends','instruments'].forEach(x=>{
+    const el=document.getElementById('tab'+x[0].toUpperCase()+x.slice(1));
+    if(el)el.classList.toggle('active',t===x);
+  });
+  document.getElementById('levelBar').style.display=(t==='legends'||t==='instruments')?'none':'flex';
+  closeDetail();renderGrid();}
+function setLevel(l){level=l;
+  document.querySelectorAll('.lvl').forEach(b=>b.classList.toggle('active',b.dataset.l===l));
+  closeDetail();renderGrid();}
+function closeDetail(){stopSeq();document.getElementById('detail').style.display='none';
+  document.getElementById('grid').style.display='grid';renderBanner();}
+
+function renderBanner(){
+  const b=document.getElementById('banner');
+  if(tab==='raaga'){
+    const h=new Date().getHours();
+    const match=RAAGAS.find(r=>r.hours&&h>=r.hours[0]&&h<r.hours[1])||RAAGAS[0];
+    b.style.display='block';
+    b.onclick=()=>openRaaga(match.id);
+    const part=h<5?'late night':h<11?'morning':h<16?'afternoon':h<19?'dusk':'evening';
+    b.innerHTML=`<div class="bt">🕐 It's ${part} — the traditional samay for Raag ${match.name}</div>
+      <div class="bs">${match.mood} Tap to practise it now →</div>`;
+  }else if(tab==='basics'){
+    const next=BASICS.find(l=>!prog.visited[l.id]);
+    b.style.display='block';
+    if(next){
+      b.onclick=()=>openBasics(next.id);
+      b.innerHTML=`<div class="bt">📍 Continue your course — Lesson ${next.ord}: ${next.name}</div>
+        <div class="bs">${next.sub}. Tap to resume →</div>`;
+    }else{
+      b.onclick=()=>switchTab('raaga');
+      b.innerHTML=`<div class="bt">🎓 Basics complete — shabash!</div>
+        <div class="bs">You have the foundation. Pick a 🌱 simple raaga and begin real riyaaz →</div>`;
+    }
+  }else b.style.display='none';
+}
+
+function renderGrid(){
+  const g=document.getElementById('grid');
+  const src=tab==='basics'?BASICS:tab==='raaga'?RAAGAS:tab==='tabla'?TAALS:tab==='gyan'?GYAN:tab==='legends'?LEGENDS:INSTRUMENTS;
+  const items=(tab==='legends'||tab==='instruments')?src:src.filter(x=>level==='all'||x.level===level);
+  g.innerHTML=items.map(x=>{
+    const tick=prog.visited[x.id]?'<span class="tick">✓ done</span>':'';
+    if(tab==='basics')return `<div class="card" onclick="openBasics('${x.id}')"><span class="badge ${x.level}">${x.level}</span>
+       <div class="lessonno">Lesson ${x.ord} of ${BASICS.length}</div>
+       <h3>${x.icon} ${x.name}</h3><div class="hindi">${x.hindi}</div>
+       <div class="meta">${x.sub}</div>${tick}</div>`;
+    if(tab==='raaga')return `<div class="card" onclick="openRaaga('${x.id}')"><span class="badge ${x.level}">${x.level}</span>
+       <h3>${x.name}</h3><div class="hindi">${x.hindi}</div>
+       <div class="meta">Thaat: ${x.thaat} · ${x.time}<br>Vadi: ${x.vadi} · ${x.jati}</div>${tick}</div>`;
+    if(tab==='tabla')return `<div class="card" onclick="openTaal('${x.id}')"><span class="badge ${x.level}">${x.level}</span>
+       <h3>${x.name}</h3><div class="hindi">${x.hindi}</div>
+       <div class="meta">${x.matras} matras · ${x.vibhag}<br>${x.desc.split('.')[0]}.</div>${tick}</div>`;
+    if(tab==='gyan')return `<div class="card" onclick="openGyan('${x.id}')"><span class="badge ${x.level}">${x.level}</span>
+       <h3>${x.icon} ${x.name}</h3><div class="hindi">${x.hindi}</div>
+       <div class="meta">${x.sub}</div>${tick}</div>`;
+    if(tab==='legends')return `<div class="card" onclick="openLegend('${x.id}')"><span class="badge ${x.kind}">${x.kind==='vocal'?'🎙 vocal':'🥁 tabla'}</span>
+       <h3>${x.name}</h3><div class="hindi">${x.years}</div>
+       <div class="meta"><b style="color:var(--teal)">${x.gharana}</b><br>${x.why.split('—')[0]}</div>${tick}</div>`;
+    return `<div class="card" onclick="openInstrument('${x.id}')">
+       <h3>${x.icon} ${x.name}</h3><div class="hindi">${x.hindi}</div>
+       <div class="meta">${x.what.split('—')[0].split('.')[0]}.</div>
+       <button class="playbtn" style="margin-top:10px" onclick="event.stopPropagation();playInstrument('${x.id}',this)">▶ Hear it</button>${tick}</div>`;
+  }).join('');
+  g.style.display='grid';renderBanner();
+}
+
+/* ---- swara rendering & playback ---- */
+function swaraName(tok){
+  let t=tok;
+  while(t.startsWith(',')){t=t.slice(1);}
+  while(t.endsWith("'")){t=t.slice(0,-1);}
+  const names={S:'Sa',r:'re',R:'Re',g:'ga',G:'Ga',m:'ma',M:'Ma#',P:'Pa',d:'dha',D:'Dha',n:'ni',N:'Ni'};
+  return (names[t]||t);
+}
+function swaraRow(id,str){
+  return `<div class="swaras" id="${id}">`+tokens(str).map((tk,i)=>
+    `<div class="sw" data-i="${i}" onclick="clickSwara(this,'${tk.replace(/'/g,"\\'")}')">${swaraName(tk)}<span class="oct">${tk.startsWith(',')?'mandra':tk.includes("'")?'taar':'&nbsp;'}</span></div>`).join('')+`</div>`;
+}
+function clickSwara(el,tk){
+  const f=noteFreq(tk);if(f)playSwaraSound(f,null,0.8);
+  el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),350);
+}
+function playRow(rowId,str,interval,btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const tks=tokens(str),row=document.getElementById(rowId);
+  runSeq(tks,interval,(tk,i)=>{
+    row.querySelectorAll('.sw').forEach(e=>e.classList.remove('lit'));
+    const el=row.querySelector(`[data-i="${i}"]`);if(el)el.classList.add('lit');
+    const f=noteFreq(tk);if(f)playSwaraSound(f,null,interval/1000*1.25);
+  },false,btn);
+}
+
+/* ---- shared sections ---- */
+function guruSection(g){
+  if(!g)return '';
+  return `<div class="section guru"><h4>🧑‍🏫 Guru's Notes</h4>
+    <div class="gnote">📿 <b>How to practise:</b> ${g.practice}</div>
+    <div class="gnote">⚠️ <b>Watch out:</b> ${g.mistakes}</div>
+    <div class="gnote">🎧 <b>Listen &amp; absorb:</b> ${g.listen}</div></div>`;
+}
+function videoSection(id,query){
+  const v=VIDEOS[id];
+  const q=encodeURIComponent(query);
+  const more=`<a class="ytlink" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">More on YouTube ↗</a>`;
+  if(!v||!v.id)return `<div class="section"><h4>📺 Reference video</h4>${more}</div>`;
+  return `<div class="section"><h4>📺 Reference video <span style="text-transform:none;letter-spacing:0;color:var(--muted)">${v.t}</span></h4>
+    <div class="vidwrap"><button class="vidload" onclick="loadVid(this,'${v.id}')">▶ Play reference video</button></div>${more}</div>`;
+}
+function loadVid(btn,id){
+  const wrap=btn.parentElement;
+  wrap.innerHTML=`<iframe class="ytframe" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" `+
+    `allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+/* ---- raaga page ---- */
+function openRaaga(id){
+  stopSeq();markVisited(id);
+  const r=RAAGAS.find(x=>x.id===id);
+  const d=document.getElementById('detail');
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to all raagas</button>
+  <h2>${r.name}<span class="hindi">${r.hindi}</span> <span class="badge ${r.level}">${r.level}</span></h2>
+  <div class="infobar">
+    <span>Thaat: <b>${r.thaat}</b></span><span>Time: <b>${r.time}</b></span>
+    <span>Vadi: <b>${r.vadi}</b></span><span>Samvadi: <b>${r.samvadi}</b></span><span>Jati: <b>${r.jati}</b></span>
+  </div>
+  <p class="desc">${r.mood}</p>
+  <div class="section"><h4>Aaroha (ascent) <button class="playbtn" onclick="playRow('aro','${esc(r.aaroha)}',520,this)">▶ Play</button></h4>${swaraRow('aro',r.aaroha)}</div>
+  <div class="section"><h4>Avaroha (descent) <button class="playbtn" onclick="playRow('avo','${esc(r.avaroha)}',520,this)">▶ Play</button></h4>${swaraRow('avo',r.avaroha)}</div>
+  <div class="section"><h4>Pakad (catch-phrase) <button class="playbtn" onclick="playRow('pkd','${esc(r.pakad)}',480,this)">▶ Play</button></h4>${swaraRow('pkd',r.pakad)}</div>
+  ${guruSection(r.guru)}
+  ${videoSection(r.id,'raag '+r.name+' hindustani classical')}
+  <div class="section"><h4>Bandish — ${r.bandish.title} <span style="color:var(--muted);text-transform:none;letter-spacing:0">(${r.bandish.taal})</span>
+      <button class="playbtn" onclick="playRow('bnd','${esc(r.bandish.notation)}',560,this)">▶ Play mukhda</button></h4>
+    <div class="lyrics">
+      <span class="label">Sthayi</span>${r.bandish.sthayi.join('<br>')}
+      <span class="label">Antara</span>${r.bandish.antara.join('<br>')}
+      <span class="label">Mukhda notation</span><span class="notation">${r.bandish.notation}</span>
+    </div>
+    <div style="margin-top:10px">${swaraRow('bnd',r.bandish.notation)}</div>
+  </div>
+  ${r.taans.map((t,i)=>`<div class="section"><h4>Taan ${i+1} — ${t.name}
+     <button class="playbtn alt" onclick="playRow('tn${i}','${esc(t.notes)}',${Math.round(60000/t.bpm)},this)">▶ Play taan</button></h4>${swaraRow('tn'+i,t.notes)}</div>`).join('')}
+  ${quizSection('raaga',r)}
+  `;
+  showDetail();
+}
+function showDetail(){
+  document.getElementById('grid').style.display='none';
+  document.getElementById('banner').style.display='none';
+  document.getElementById('detail').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---- tabla pages ---- */
+function thekaGrid(id,bols,marks){
+  return `<div class="theka-grid" id="${id}">`+bols.map((b,i)=>{
+    const m=(marks||{})[i+1]||'';
+    const cls=m==='sam'?'matra sam':m==='khali'?'matra khali':'matra';
+    const clap=m==='sam'?'✕ sam':m==='taali'?'👏 taali':m==='khali'?'○ khali':'&nbsp;';
+    return `<div class="${cls}" data-i="${i}" onclick="clickBol(this,'${b}')">
+      <div class="num">${i+1}</div><div class="bol">${b}</div><div class="clap">${clap}</div></div>`;
+  }).join('')+`</div>`;
+}
+function clickBol(el,b){
+  playBol(b,ctx().currentTime,0.4);
+  el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),300);
+}
+function playTheka(gridId,bols,btn,loop){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const bpm=+(document.getElementById('tempo')?.value||100);
+  const interval=60000/bpm,grid=document.getElementById(gridId);
+  runSeq(bols,interval,(b,i)=>{
+    grid.querySelectorAll('.matra').forEach(e=>e.classList.remove('lit'));
+    const el=grid.querySelector(`[data-i="${i}"]`);if(el)el.classList.add('lit');
+    playBol(b,ctx().currentTime,interval/1000);
+  },loop,btn);
+}
+let currentTaal=null;
+function openTaal(id){
+  stopSeq();markVisited(id);
+  const t=TAALS.find(x=>x.id===id);currentTaal=t;
+  const d=document.getElementById('detail');
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to all taals</button>
+  <h2>${t.name}<span class="hindi">${t.hindi}</span> <span class="badge ${t.level}">${t.level}</span></h2>
+  <div class="infobar"><span>Matras: <b>${t.matras}</b></span><span>Vibhag: <b>${t.vibhag}</b></span></div>
+  <p class="desc">${t.desc}</p>
+  <div class="section"><h4>Theka
+      <button class="playbtn" onclick="playTheka('thk',currentTaal.theka,this,true)">▶ Loop theka</button></h4>
+    ${thekaGrid('thk',t.theka,t.marks)}
+    <div class="tempo-row">
+      <span>Laya (tempo)</span>
+      <input type="range" id="tempo" min="40" max="240" value="100" oninput="document.getElementById('bpmv').textContent=this.value+' bpm'">
+      <span id="bpmv">100 bpm</span>
+      <span style="color:#574a80">vilambit ← → drut</span>
+    </div>
+  </div>
+  ${guruSection(t.guru)}
+  ${videoSection(t.id,t.name+' taal tabla')}
+  <div class="section"><h4>Kaida — ${t.kaida.name}
+      <button class="playbtn alt" onclick="playTheka('kd',currentTaal.kaida.bols,this,false)">▶ Play kaida</button></h4>
+    ${thekaGrid('kd',t.kaida.bols)}
+    <p class="desc">A kaida is a theme-and-variation composition. Recite the bols aloud (padhant) while clapping the taali pattern, then play.</p>
+  </div>
+  <div class="section"><h4>Tihai — ${t.tihai.name}
+      <button class="playbtn alt" onclick="playTheka('th',currentTaal.tihai.bols,this,false)">▶ Play tihai</button></h4>
+    ${thekaGrid('th',t.tihai.bols)}
+    <p class="desc">A tihai repeats a phrase three times to land exactly on sam. The last Dha must hit beat 1.</p>
+  </div>
+  ${quizSection('taal',t)}
+  `;
+  showDetail();
+}
+
+/* ---- basics / gyan / legends / instruments pages ---- */
+function openBasics(id){
+  stopSeq();markVisited(id);
+  const l=BASICS.find(x=>x.id===id);
+  const d=document.getElementById('detail');
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to the course</button>
+  <div class="lessonno" style="color:var(--teal);font-size:.72rem;letter-spacing:2px;text-transform:uppercase">Lesson ${l.ord} of ${BASICS.length}</div>
+  <h2>${l.icon} ${l.name}<span class="hindi">${l.hindi}</span></h2>
+  <p class="desc">${l.sub}</p>
+  <div style="margin-top:10px">${l.render()}</div>`;
+  showDetail();renderStats();
+}
+function openGyan(id){
+  stopSeq();markVisited(id);
+  const g=GYAN.find(x=>x.id===id);
+  const d=document.getElementById('detail');
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to Gyan</button>
+  <h2>${g.icon} ${g.name}<span class="hindi">${g.hindi}</span> <span class="badge ${g.level}">${g.level}</span></h2>
+  <p class="desc">${g.sub}</p>
+  <div style="margin-top:10px">${g.render()}</div>`;
+  showDetail();
+}
+function openLegend(id){
+  stopSeq();markVisited(id);
+  const l=LEGENDS.find(x=>x.id===id);
+  const d=document.getElementById('detail');
+  const q=encodeURIComponent(l.name+' '+(l.kind==='vocal'?'classical vocal':'tabla'));
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to Legends</button>
+  <h2>${l.kind==='vocal'?'🎙':'🥁'} ${l.name}<span class="hindi">${l.years}</span> <span class="badge ${l.kind}">${l.kind}</span></h2>
+  <div class="infobar"><span>Gharana / school: <b>${l.gharana}</b></span></div>
+  <div class="section"><h4>Why they matter</h4><p class="prose">${l.why}</p></div>
+  <div class="section guru"><h4>🎧 Where to start listening</h4><p class="prose">${l.listen}</p>
+   <a class="ytlink" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">Find recordings on YouTube ↗</a></div>`;
+  showDetail();
+}
+function openInstrument(id){
+  stopSeq();markVisited(id);
+  const ins=INSTRUMENTS.find(x=>x.id===id);
+  const d=document.getElementById('detail');
+  const q=encodeURIComponent(ins.name+' hindustani instrument solo');
+  d.innerHTML=`
+  <button class="back" onclick="closeDetail()">← Back to Instruments</button>
+  <h2>${ins.icon} ${ins.name}<span class="hindi">${ins.hindi}</span></h2>
+  <div class="section"><h4>About <button class="playbtn" onclick="playInstrument('${ins.id}',this)">▶ Hear it</button></h4>
+   <p class="prose">${ins.what}</p><p class="desc">${ins.note}</p></div>
+  ${ins.synth==='tabla'?`<div class="section"><h4>Tap the bols</h4>${thekaGrid('insbols',['Dha','Dhin','Na','Tin','Tun','Ge','Ke'])}</div>`:''}
+  <div class="section"><h4>🎧 Hear the real thing</h4>
+   <a class="ytlink" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">Search performances on YouTube ↗</a></div>`;
+  showDetail();
+}
+async function playInstrument(id,btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const ins=INSTRUMENTS.find(x=>x.id===id);
+  ctx();
+  if(ins.synth==='tanpura'){if(!droneOn)toggleDrone();return;}
+  if(ins.synth==='tabla'){
+    const bols=['Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Dha','Ge','TiRaKiTa','Dha'];
+    runSeq(bols,300,(b)=>playBol(b,ctx().currentTime,0.3),false,btn);return;
+  }
+  if(ins.synth==='pakhawaj'){
+    const seq=[strokePakhLow,strokeNa,strokeTe,strokeNa,strokePakhLow,strokeKe,strokeTe,strokePakhLow];
+    runSeq(seq,320,(fn)=>fn(ctx().currentTime),false,btn);return;
+  }
+  // sampled instrument: preload the phrase's notes, then play
+  const tks=tokens(ins.phrase);
+  const shift=Math.pow(2,ins.oct||0);
+  await Promise.all(tks.map(tk=>{const f=noteFreq(tk);return f?sfLoad(ins.sf,midiOf(f*shift)):null;}));
+  runSeq(tks,ins.dur,(tk)=>{
+    const f=noteFreq(tk);
+    if(f&&!sfPlay(ins.sf,f*shift,ctx().currentTime,ins.dur/1000*1.2,0.5))pureSynth(f*shift,ctx().currentTime,ins.dur/1000,0.2);
+  },false,btn);
+}
+
+/* ---- gyan/basics interactive helpers ---- */
+function filterGlossary(q){
+  q=q.toLowerCase();
+  document.getElementById('gllist').innerHTML=GLOSSARY
+    .filter(([t,d])=>t.toLowerCase().includes(q)||d.toLowerCase().includes(q))
+    .map(([t,d])=>`<div class="glterm"><b>${t}</b> — <span class="gd">${d}</span></div>`).join('')||'<div class="glterm gd">No matches.</div>';
+}
+function playTheoryTaal(btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const bols=['Dha','Dhin','Na','Dha','Tin','Na'];
+  const cycle=[].concat(bols,bols,bols,bols);
+  const grid=document.getElementById('ttd');
+  runSeq(cycle,500,(b,i)=>{
+    grid.querySelectorAll('.matra').forEach(e=>e.classList.remove('lit'));
+    const el=grid.querySelector(`[data-i="${i%6}"]`);if(el)el.classList.add('lit');
+    playBol(b,ctx().currentTime,0.5);
+  },false,btn);
+}
+function playGyanTihai(btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const bols=['Dha','Ti','Ta','Dha','-','Dha','Ti','Ta','Dha','-','Dha','Ti','Ta','Dha'];
+  const grid=document.getElementById('gtihai');
+  runSeq(bols,330,(b,i)=>{
+    grid.querySelectorAll('.matra').forEach(e=>e.classList.remove('lit'));
+    const el=grid.querySelector(`[data-i="${i}"]`);if(el)el.classList.add('lit');
+    playBol(b,ctx().currentTime,0.33);
+  },false,btn);
+}
+function playAlankaar(i,btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const bpm=+(document.getElementById('alspeed')?.value||120);
+  playRow('al'+i,ALANKAARS[i].notes,Math.round(60000/bpm),btn);
+}
+function playBasicsTaal(btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  const theka=['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha'];
+  const cycle=[].concat(theka,theka);
+  const grid=document.getElementById('b6t');
+  runSeq(cycle,560,(b,i)=>{
+    grid.querySelectorAll('.matra').forEach(e=>e.classList.remove('lit'));
+    const el=grid.querySelector(`[data-i="${i%16}"]`);if(el)el.classList.add('lit');
+    playBol(b,ctx().currentTime,0.56);
+  },false,btn);
+}
+function playTrinity(btn){
+  if(btn&&btn.dataset.playing){stopSeq();return;}
+  if(!droneOn)toggleDrone();
+  const phrase=tokens(",N R G M G R S ,N R S");
+  const theka=['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha'];
+  let beat=0;
+  runSeq(Array(32).fill(0),500,(x,i)=>{
+    playBol(theka[i%16],ctx().currentTime,0.5);
+    if(i%3===0&&phrase[beat]){const f=noteFreq(phrase[beat]);if(f)playSwaraSound(f,null,1.4,0.16);beat=(beat+1)%phrase.length;}
+  },false,btn);
+}
+
+/* ---- quiz ---- */
+function quizSection(kind,item){
+  const q=makeQuiz(kind,item);
+  return `<div class="section"><h4>🎯 Quick Quiz <span class="score" id="qscore">${prog.quiz.score}/${prog.quiz.total} correct</span></h4>
+    <div class="quiz-q" id="qq">${q.q}</div>
+    <div class="quiz-opts" id="qopts">${q.opts.map(o=>
+      `<button class="quiz-opt" onclick="answerQuiz(this,'${esc(o)}','${esc(q.a)}','${kind}','${item.id}')">${o}</button>`).join('')}
+    </div></div>`;
+}
+function makeQuiz(kind,item){
+  let pool;
+  if(kind==='raaga'){
+    pool=[
+      {q:`Which thaat does ${item.name} belong to?`,a:item.thaat,opts:shuffle([item.thaat,'Kafi','Bilawal','Bhairav','Kalyan','Marwa'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)},
+      {q:`What is the vadi (king note) of ${item.name}?`,a:item.vadi,opts:shuffle([item.vadi,'Sa','Pa','Ma','Ga','Re'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)},
+      {q:`When is ${item.name} traditionally performed?`,a:item.time,opts:shuffle([item.time,'Early morning (4–7 am)','Afternoon (1–4 pm)','Midnight (12–3 am)','Evening (7–10 pm)'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)},
+      {q:`What is the jati of ${item.name}?`,a:item.jati,opts:shuffle([item.jati,'Sampurna','Audav (pentatonic)','Shadav (no Pa)','Audav–Sampurna'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)}
+    ];
+  }else{
+    pool=[
+      {q:`How many matras does ${item.name} have?`,a:String(item.matras),opts:shuffle([String(item.matras),'6','7','8','10','12','14','16'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)},
+      {q:`What is the vibhag structure of ${item.name}?`,a:item.vibhag,opts:shuffle([item.vibhag,'4+4+4+4','2+3+2+3','3+2+2','5+2+3+4'].filter((v,i,s)=>s.indexOf(v)===i)).slice(0,4)}
+    ];
+  }
+  const p=pool[Math.floor(Math.random()*pool.length)];
+  if(!p.opts.includes(p.a))p.opts[0]=p.a;
+  return {q:p.q,a:p.a,opts:shuffle(p.opts)};
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function answerQuiz(btn,chosen,correct,kind,id){
+  if(btn.parentElement.dataset.done)return;
+  btn.parentElement.dataset.done='1';prog.quiz.total++;
+  if(chosen===correct){btn.classList.add('right');prog.quiz.score++;}
+  else{btn.classList.add('wrong');
+    btn.parentElement.querySelectorAll('.quiz-opt').forEach(b=>{if(b.textContent===correct)b.classList.add('right');});}
+  saveProg();renderStats();
+  document.getElementById('qscore').textContent=`${prog.quiz.score}/${prog.quiz.total} correct`;
+  setTimeout(()=>{
+    const item=(kind==='raaga'?RAAGAS:TAALS).find(x=>x.id===id);
+    const q=makeQuiz(kind,item);
+    document.getElementById('qq').textContent=q.q;
+    const opts=document.getElementById('qopts');delete opts.dataset.done;
+    opts.innerHTML=q.opts.map(o=>`<button class="quiz-opt" onclick="answerQuiz(this,'${esc(o)}','${esc(q.a)}','${kind}','${id}')">${o}</button>`).join('');
+  },1400);
+}
+
+renderStats();renderGrid();preloadSamples();
+</script>
+</body>
+</html>
